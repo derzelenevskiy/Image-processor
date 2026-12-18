@@ -129,3 +129,31 @@ std::vector<uint8_t> processImage(std::vector<uint8_t>& input, int width, int he
 
     return output;
 }
+
+
+int main(int argc, char* argv[]) {
+    Config cfg;
+    int exitCode = 0;
+    if (!parseArgs(argc, argv, cfg, exitCode)) {
+        return exitCode;
+    }
+
+    int width = 0;
+    int height = 0;
+    std::vector<uint8_t> image = loadImage(cfg.inputPath, width, height);
+    if (image.empty()) {
+        return 1;
+    }
+
+    std::vector<uint8_t> result = processImage(image, width, height, cfg);
+
+    if (!stbi_write_bmp(cfg.outputPath.c_str(), width, height, 3, result.data())) {
+        std::cerr << "Save failed\n";
+        return 1;
+    }
+
+    if (cfg.verbose) {
+        std::cout << "[" << Consumer::timestamp() << "] Saved: " << cfg.outputPath << "\n";
+    }
+    return 0;
+}
