@@ -8,6 +8,7 @@ class Consumer {
     const int id;
     bool running;
     const bool verbose;
+    const bool sleep;
     std::thread worker;
     BlockingQueue<Task*>& taskQueue;
     BlockingQueue<Task*>& resQueue;
@@ -16,7 +17,7 @@ class Consumer {
     static std::string timestamp();
 
 public:
-    Consumer(int id, bool verbose, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue);
+    Consumer(int id, bool verbose, bool sleep, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue);
     ~Consumer();
     Consumer(const Consumer&) = delete;
     Consumer& operator=(const Consumer&) = delete;

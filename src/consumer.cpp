@@ -1,8 +1,9 @@
 #include "../lib/consumer.h"
 
 #include <iostream>
+#include <chrono>
 
-Consumer::Consumer(int id, bool verbose, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue): id(id), verbose(verbose), taskQueue(taskQueue), resQueue(resQueue) {
+Consumer::Consumer(int id, bool verbose, bool sleep, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue): id(id), verbose(verbose), sleep(sleep), taskQueue(taskQueue), resQueue(resQueue) {
     this->running = true;
     this->worker = std::thread(&Consumer::run, this);
 }
@@ -12,6 +13,7 @@ Consumer::~Consumer() {
 }
 
 void Consumer::run() {
+    using namespace std::chrono_literals;
     if (this->verbose) std::cout << std::format("[{}] Consumer #{} is running", timestamp(), this->id) << std::endl;
 
     while (this->running) {
@@ -20,6 +22,7 @@ void Consumer::run() {
 
         if (this->verbose) std::cout << std::format("[{}] Consumer #{} began processing task #{}", timestamp(), this->id, task->id) << std::endl;
         task->process();
+        if (this->sleep) std::this_thread::sleep_for(1s);
         this->resQueue.push(task);
         if (this->verbose) std::cout << std::format("[{}] Consumer #{} finished processing task #{}", timestamp(), this->id, task->id) << std::endl;
     }

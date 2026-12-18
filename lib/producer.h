@@ -11,6 +11,7 @@ class Producer {
     const int width;
     const int height;
     const int chunkHeight;
+    const FilterType filter;
     std::vector<uint8_t> data;
     std::thread worker;
     BlockingQueue<Task*>& taskQueue;
@@ -18,7 +19,7 @@ class Producer {
     void run();
 
 public:
-    Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue);
+    Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue, FilterType filter);
 
     ~Producer();
     Producer(const Producer&) = delete;

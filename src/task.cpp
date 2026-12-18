@@ -1,13 +1,13 @@
 #include "../lib/task.h"
 
-#include <thread>
+// #include <thread>
 #include <chrono>
 #include <random>
 
 bool Task::process() {
-    thread_local std::mt19937 rng(std::random_device{}());
-    std::uniform_int_distribution dist(5, 10);
-    std::this_thread::sleep_for(std::chrono::milliseconds(dist(rng)));
+    // thread_local std::mt19937 rng(std::random_device{}());
+    // std::uniform_int_distribution dist(5, 10);
+    // std::this_thread::sleep_for(std::chrono::milliseconds(dist(rng)));
 
     switch (filter) {
         case FilterType::Invert: invert(); break;

@@ -1,6 +1,6 @@
 #include "../lib/producer.h"
 
-Producer::Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue): id(id), width(width), height(height), chunkHeight(chunkHeight), taskQueue(taskQueue) {
+Producer::Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue, FilterType filter): id(id), width(width), height(height), chunkHeight(chunkHeight), taskQueue(taskQueue), filter(filter) {
     this->data = data;
     this->running = true;
     this->worker = std::thread(&Producer::run, this);
@@ -16,11 +16,13 @@ void Producer::run() {
         auto task = new Task();
         task->id = chunkId++;
         task->start_row = y;
-        task->rows_count = std::min(this->chunkHeight, this->height - y);
         task->width = this->width;
+        task->height = std::min(this->chunkHeight, this->height - y);
+
+        task->filter = this->filter;
 
         size_t startIndex = y * this->width * 3;
-        size_t endIndex = startIndex + (task->rows_count * this->width * 3);
+        size_t endIndex = startIndex + (task->height * this->width * 3);
         task->data.assign(this->data.begin() + startIndex, this->data.begin() + endIndex);
 
         this->taskQueue.push(task);
