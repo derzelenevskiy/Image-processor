@@ -1,6 +1,6 @@
 #include "../lib/producer.h"
 
-Producer::Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task>& taskQueue): id(id), width(width), height(height), chunkHeight(chunkHeight), taskQueue(taskQueue) {
+Producer::Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue): id(id), width(width), height(height), chunkHeight(chunkHeight), taskQueue(taskQueue) {
     this->data = data;
     this->running = true;
     this->worker = std::thread(&Producer::run, this);

@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-Consumer::Consumer(int id, bool verbose, BlockingQueue<Task>& taskQueue, BlockingQueue<Task>& resQueue): id(id), verbose(verbose), taskQueue(taskQueue), resQueue(resQueue) {
+Consumer::Consumer(int id, bool verbose, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue): id(id), verbose(verbose), taskQueue(taskQueue), resQueue(resQueue) {
     this->running = true;
     this->worker = std::thread(&Consumer::run, this);
 }

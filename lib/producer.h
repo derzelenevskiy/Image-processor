@@ -18,7 +18,7 @@ class Producer {
     void run();
 
 public:
-    Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task>& taskQueue);
+    Producer(int id, int width, int height, int chunkHeight, std::vector<uint8_t>& data, BlockingQueue<Task*>& taskQueue);
 
     ~Producer();
     Producer(const Producer&) = delete;
