@@ -14,7 +14,6 @@ class Consumer {
     BlockingQueue<Task*>& resQueue;
 
     void run();
-    static std::string timestamp();
 
 public:
     Consumer(int id, bool verbose, bool sleep, BlockingQueue<Task*>& taskQueue, BlockingQueue<Task*>& resQueue);
@@ -23,4 +22,5 @@ public:
     Consumer& operator=(const Consumer&) = delete;
 
     void stop();
+    static std::string timestamp();
 };
