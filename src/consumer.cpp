@@ -2,10 +2,7 @@
 
 #include <iostream>
 
-Consumer::Consumer(int id, bool verbose, BlockingQueue& taskQueue, BlockingQueue& resQueue): verbose(verbose) {
-    this->id = id;
-    this->taskQueue = taskQueue;
-    this->resQueue = resQueue;
+Consumer::Consumer(int id, bool verbose, BlockingQueue<Task>& taskQueue, BlockingQueue<Task>& resQueue): id(id), verbose(verbose), taskQueue(taskQueue), resQueue(resQueue) {
     this->running = true;
     this->worker = std::thread(&Consumer::run, this);
 }
@@ -18,13 +15,13 @@ void Consumer::run() {
     if (this->verbose) std::cout << std::format("[{}] Consumer #{} is running", timestamp(), this->id) << std::endl;
 
     while (this->running) {
-        auto task = this->taskQueue.pop();
-        if (!task.has_value()) break;
+        Task* task;
+        if (!this->taskQueue.pop(task)) break;
 
-        if (this->verbose) std::cout << std::format("[{}] Consumer #{} began processing task #{}", timestamp(), this->id, task.value()->id) << std::endl;
-        task.value()->process();
+        if (this->verbose) std::cout << std::format("[{}] Consumer #{} began processing task #{}", timestamp(), this->id, task->id) << std::endl;
+        task->process();
         this->resQueue.push(task);
-        if (this->verbose) std::cout << std::format("[{}] Consumer #{} finished processing task #{}", timestamp(), this->id, task.value()->id) << std::endl;
+        if (this->verbose) std::cout << std::format("[{}] Consumer #{} finished processing task #{}", timestamp(), this->id, task->id) << std::endl;
     }
 }
 

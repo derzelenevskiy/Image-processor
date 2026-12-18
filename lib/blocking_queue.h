@@ -5,7 +5,7 @@
 #include <queue>
 
 template <typename Type>
-class blockingQueue {
+class BlockingQueue {
 public:
     bool push(Type value) {
         {

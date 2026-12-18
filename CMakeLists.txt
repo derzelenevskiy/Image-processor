@@ -4,7 +4,7 @@ project(Image_processor)
 set(CMAKE_CXX_STANDARD 26)
 
 add_executable(Image_processor src/main.cpp
-        lib/BlockingQueue.h
+        lib/blocking_queue.h
         lib/producer.h
         lib/consumer.h
         src/consumer.cpp
