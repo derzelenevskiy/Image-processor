@@ -89,3 +89,43 @@ std::vector<uint8_t> loadImage(const std::string& path, int& width, int& height)
     stbi_image_free(raw);
     return pixels;
 }
+
+
+
+std::vector<uint8_t> processImage(std::vector<uint8_t>& input, int width, int height, const Config& cfg) {
+    int totalTasks = (height - 1) / cfg.chunkHeight + 1;
+
+    if (cfg.verbose) {
+        std::cout << "[" << Consumer::timestamp() << "] Start: "
+                  << width << "x" << height
+                  << ", tasks=" << totalTasks
+                  << ", threads=" << cfg.threads << "\n";
+    }
+
+    BlockingQueue<Task*> taskQueue, resultQueue;
+
+    std::deque<Consumer> consumers;
+    for (int i = 0; i < cfg.threads; ++i) {
+        consumers.emplace_back(i, cfg.verbose, cfg.sleep, taskQueue, resultQueue);
+    }
+
+    Producer producer(0, width, height, cfg.chunkHeight, input, taskQueue, cfg.filter);
+
+    std::vector<uint8_t> output(input.size());
+    for (int i = 0; i < totalTasks; ++i) {
+        Task* task;
+        resultQueue.pop(task);
+
+        size_t offset = task->start_row * width * 3;
+        std::copy(task->data.begin(), task->data.end(), output.begin() + offset);
+        delete task;
+    }
+
+    producer.stop();
+    taskQueue.stop();
+    for (auto& c : consumers) {
+        c.stop();
+    }
+
+    return output;
+}
