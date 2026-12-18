@@ -71,3 +71,21 @@ bool parseArgs(int argc, char* argv[], Config& cfg, int& exitCode) {
     }
     return true;
 }
+
+std::vector<uint8_t> loadImage(const std::string& path, int& width, int& height) {
+    if (path.empty()) {
+        std::cerr << "Error: input file is required (-i <path>)\n";
+        return {};
+    }
+
+    int channels = 0; // нужно для того, чтобы билиотека записала кол-во цветовых каналов
+    stbi_uc* raw = stbi_load(path.c_str(), &width, &height, &channels, 3);
+    if (!raw) {
+        std::cerr << "Load failed: " << stbi_failure_reason() << "\n";
+        return {};
+    }
+
+    std::vector pixels(raw, raw + width * height * 3);
+    stbi_image_free(raw);
+    return pixels;
+}
