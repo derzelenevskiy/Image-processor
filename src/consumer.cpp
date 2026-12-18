@@ -15,21 +15,21 @@ Consumer::~Consumer() {
 
 void Consumer::run() {
     using namespace std::chrono_literals;
-    if (this->verbose) std::cout << std::format("[{}] Consumer #{} is running", timestamp(), this->id) << std::endl;
+    if (this->verbose) std::cout << std::format("[{}] Consumer #{} is running \n", timestamp(), this->id);
 
     while (this->running) {
         //Extracting task from queue, finishing function execution if empty
         Task* task;
         if (!this->taskQueue.pop(task)) break;
-
-        if (this->verbose) std::cout << std::format("[{}] Consumer #{} began processing task #{}", timestamp(), this->id, task->id) << std::endl;
+        auto taskId = task->id;
+        if (this->verbose) std::cout << std::format("[{}] Consumer #{} began processing task #{}\n", timestamp(), this->id, taskId);
         //Processing chunk according to its FilterType
         task->process();
-        //Simulated processing time is sleep flag is true
+        //Simulated processing time if sleep flag is true
         if (this->sleep) std::this_thread::sleep_for(1s);
         //Pushing processed chunk to result queue
         this->resQueue.push(task);
-        if (this->verbose) std::cout << std::format("[{}] Consumer #{} finished processing task #{}", timestamp(), this->id, task->id) << std::endl;
+        if (this->verbose) std::cout << std::format("[{}] Consumer #{} finished processing task #{}\n", timestamp(), this->id, taskId);
     }
 }
 
@@ -42,8 +42,9 @@ void Consumer::stop() {
 //Static method returning timestamp as a string
 std::string Consumer::timestamp() {
     auto curTime = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-    char buffer[9];
-    std::strftime(buffer, sizeof(buffer), "%H:%M:%S", std::localtime(&curTime));
-    std::string timestamp(buffer);
-    return timestamp;
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()) % 1000;
+    char buffer[13];
+    size_t len = std::strftime(buffer, sizeof(buffer), "%H:%M:%S", std::localtime(&curTime));
+    std::snprintf(buffer + len, sizeof(buffer) - len, ".%03lld", static_cast<long long>(ms.count()));
+    return {buffer};
 }
