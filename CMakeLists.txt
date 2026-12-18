@@ -8,4 +8,6 @@ add_executable(Image_processor src/main.cpp
         lib/producer.h
         lib/consumer.h
         src/consumer.cpp
-        src/producer.cpp)
+        src/producer.cpp
+        src/task.cpp
+        lib/task.h)
