@@ -5,7 +5,10 @@
 
 enum class FilterType {
     Invert,
-    Grayscale
+    Grayscale,
+    Red,
+    Green,
+    Blue
 };
 
 class Task {
@@ -24,4 +27,7 @@ public:
 private:
     void invert();
     void grayscale();
+    void red();
+    void green();
+    void blue();
 };

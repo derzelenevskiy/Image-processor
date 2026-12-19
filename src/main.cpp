@@ -54,7 +54,17 @@ bool parseArgs(int argc, char* argv[], Config& cfg, int& exitCode) {
             std::string filterName = argv[i];
             if (filterName == "grayscale" || filterName == "gray") {
                 cfg.filter = FilterType::Grayscale;
-            } else {
+            }
+            else if (filterName == "red" || filterName == "r") {
+                cfg.filter = FilterType::Red;
+            }
+            else if (filterName == "green" || filterName == "g") {
+                cfg.filter = FilterType::Green;
+            }
+            else if (filterName == "blue" || filterName == "b") {
+                cfg.filter = FilterType::Blue;
+            }
+            else {
                 cfg.filter = FilterType::Invert;
             }
         } else if ((arg == "-t" || arg == "--threads")) {

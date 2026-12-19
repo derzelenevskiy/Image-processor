@@ -12,6 +12,9 @@ bool Task::process() {
     switch (filter) {
         case FilterType::Invert: invert(); break;
         case FilterType::Grayscale: grayscale(); break;
+        case FilterType::Red: red(); break;
+        case FilterType::Green: green(); break;
+        case FilterType::Blue: blue(); break;
     }
     return true;
 }
@@ -33,5 +36,26 @@ void Task::grayscale() {
         data[i] = gray;
         data[i + 1] = gray;
         data[i + 2] = gray;
+    }
+}
+
+void Task::red() {
+    for (size_t i = 0; i + 2 < this->data.size(); i += this->channels) {
+        this->data[i + 1] = 0;
+        this->data[i + 2] = 0;
+    }
+}
+
+void Task::green() {
+    for (size_t i = 0; i + 2 < this->data.size(); i += this->channels) {
+        this->data[i] = 0;
+        this->data[i + 2] = 0;
+    }
+}
+
+void Task::blue() {
+    for (size_t i = 0; i + 2 < this->data.size(); i += this->channels) {
+        this->data[i] = 0;
+        this->data[i + 1] = 0;
     }
 }
