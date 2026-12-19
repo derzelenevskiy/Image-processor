@@ -27,7 +27,7 @@ struct Config {
 
 void printUsage(const char* programName) {
     std::cout << "Usage: " << programName
-              << " [-i in.png] [-o out.bmp] [-f invert|grayscale] [-t N] [-k rows] [-v] [-s]\n";
+              << " [-i in.png] [-o out.bmp] [-f invert|grayscale|red|green|blue|distort] [-t N] [-k rows] [-v] [-s]\n";
 }
 
 
