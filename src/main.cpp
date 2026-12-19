@@ -19,8 +19,8 @@ struct Config {
     std::string inputPath;
     std::string outputPath = "output.bmp";
     FilterType filter = FilterType::Invert;
-    int threads = 4;
-    int chunkHeight = 64;
+    unsigned int threads = std::thread::hardware_concurrency();
+    unsigned int chunkHeight = 64;
     bool verbose = false;
     bool sleep = false;
 };
@@ -78,7 +78,7 @@ std::vector<uint8_t> loadImage(const std::string& path, int& width, int& height)
         return {};
     }
 
-    int channels = 0; // нужно для того, чтобы билиотека записала кол-во цветовых каналов
+    int channels = 0; // нужно для того, чтобы библиотека записала кол-во цветовых каналов
     stbi_uc* raw = stbi_load(path.c_str(), &width, &height, &channels, 3);
     if (!raw) {
         std::cerr << "Load failed: " << stbi_failure_reason() << "\n";
