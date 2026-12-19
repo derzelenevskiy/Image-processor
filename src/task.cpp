@@ -1,20 +1,16 @@
 #include "../lib/task.h"
 
-// #include <thread>
 #include <chrono>
 #include <random>
 
 bool Task::process() {
-    // thread_local std::mt19937 rng(std::random_device{}());
-    // std::uniform_int_distribution dist(5, 10);
-    // std::this_thread::sleep_for(std::chrono::milliseconds(dist(rng)));
-
     switch (filter) {
         case FilterType::Invert: invert(); break;
         case FilterType::Grayscale: grayscale(); break;
         case FilterType::Red: red(); break;
         case FilterType::Green: green(); break;
         case FilterType::Blue: blue(); break;
+        case FilterType::Distort: distort(); break;
     }
     return true;
 }
@@ -58,4 +54,18 @@ void Task::blue() {
         this->data[i] = 0;
         this->data[i + 1] = 0;
     }
+}
+
+void Task::distort() {
+    std::vector<uint8_t> processed(this->data.size(), 0);
+    for (size_t i = 0; i < this->data.size()-3; i += 3) {
+        int start = -std::min(i / 3, static_cast<size_t>(20));
+        int end = std::min((this->data.size() - i) / 3, static_cast<unsigned long>(20));
+        for (int j = start*3; j < end*3; j += 3) {
+            processed[i+j] += this->data[i+j]*1/(end-start);
+            processed[i+j+1] += this->data[i+j+1]*1/(end-start);
+            processed[i+j+2] += this->data[i+j+2]*1/(end-start);
+        }
+    }
+    this->data = processed;
 }

@@ -8,7 +8,8 @@ enum class FilterType {
     Grayscale,
     Red,
     Green,
-    Blue
+    Blue,
+    Distort
 };
 
 class Task {
@@ -30,4 +31,5 @@ private:
     void red();
     void green();
     void blue();
+    void distort();
 };

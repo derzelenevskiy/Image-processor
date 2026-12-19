@@ -64,6 +64,9 @@ bool parseArgs(int argc, char* argv[], Config& cfg, int& exitCode) {
             else if (filterName == "blue" || filterName == "b") {
                 cfg.filter = FilterType::Blue;
             }
+            else if (filterName == "distort" || filterName == "d") {
+                cfg.filter = FilterType::Distort;
+            }
             else {
                 cfg.filter = FilterType::Invert;
             }
