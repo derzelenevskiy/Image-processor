@@ -2,6 +2,8 @@
 
 Simple console utility for concurrent image editing
 
+<img src="./example.gif" alt="example.gif">
+
 # Usage
 
 ```imgp [-h] [-v] [-s] [-i inputPath] [-o outputPath] [-f filterType] [-t threadCount] [-k chunkHeight]```
